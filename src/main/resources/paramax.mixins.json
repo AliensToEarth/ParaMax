@@ -9,7 +9,6 @@
     "EntityRenderCullingMixin",
     "EntityRendererInvoker",
     "FramePacingMixin",
-    "ParallelEntityVisibilityMixin",
     "ParticleSpawnBudgetMixin",
     "ParticleThrottleMixin",
     "SpikeAnticipationMixin",

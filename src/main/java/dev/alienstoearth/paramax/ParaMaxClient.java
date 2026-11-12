@@ -2,7 +2,6 @@ package dev.alienstoearth.paramax;
 
 import dev.alienstoearth.paramax.config.ParaMaxConfig;
 import dev.alienstoearth.paramax.governor.PerformanceGovernor;
-import dev.alienstoearth.paramax.parallel.ParallelEngine;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import org.slf4j.Logger;
@@ -17,16 +16,13 @@ public final class ParaMaxClient implements ClientModInitializer {
 
         ParaMaxConfig cfg = ParaMaxConfig.get();
 
-        ParallelEngine.boot();
-
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             ParaMaxState.clientTicks.incrementAndGet();
             PerformanceGovernor.tick(client);
         });
 
-        LOGGER.info("ParaMax initialised (enabled={}, workers={}, dynamicFps={}, entityCull={}, particleThrottle={})",
+        LOGGER.info("ParaMax initialised (enabled={}, dynamicFps={}, entityCull={}, particleThrottle={})",
                 cfg.enabled,
-                ParallelEngine.workerCount(),
                 cfg.dynamicFps,
                 cfg.entityDistanceCulling,
                 cfg.throttleParticles);

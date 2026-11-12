@@ -34,10 +34,6 @@ public final class ParaMaxConfig {
 
     public int menuFps = 60;
 
-    public boolean parallelEntityVisibility = true;
-
-    public int parallelEntityThreshold = 128;
-
     public boolean smartLightmap = false;
 
     public boolean reuseBlockEntityStates = true;
@@ -137,7 +133,6 @@ public final class ParaMaxConfig {
         if (particleMultiplier > 1.0) particleMultiplier = 1.0;
         if (menuFps < 5) menuFps = 5;
         if (menuFps > 260) menuFps = 260;
-        if (parallelEntityThreshold < 32) parallelEntityThreshold = 32;
         if (targetFps < 20) targetFps = 20;
         if (targetFps > 240) targetFps = 240;
         if (governorBasePressure < 0) governorBasePressure = 0;

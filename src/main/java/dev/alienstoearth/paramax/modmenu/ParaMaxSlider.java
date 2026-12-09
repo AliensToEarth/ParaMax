@@ -12,7 +12,6 @@ final class ParaMaxSlider extends SliderWidget {
         INT,
         PERCENT,
         BLOCKS,
-        MILLISECONDS,
         FPS
     }
 
@@ -53,7 +52,6 @@ final class ParaMaxSlider extends SliderWidget {
             case INT -> Text.literal(String.valueOf((int) v));
             case PERCENT -> Text.translatable("paramax.unit.percent", (int) Math.round(v * 100.0));
             case BLOCKS -> Text.translatable("paramax.unit.blocks", (int) v);
-            case MILLISECONDS -> Text.translatable("paramax.unit.milliseconds", (int) v);
             case FPS -> Text.translatable("paramax.unit.fps", (int) v);
         };
         this.setMessage(Text.translatable("paramax.slider.entry", Text.translatable(this.labelKey), shown));

@@ -11,7 +11,6 @@ final class ParaMaxSlider extends AbstractSliderButton {
         INT,
         PERCENT,
         BLOCKS,
-        MILLISECONDS,
         FPS
     }
 
@@ -52,7 +51,6 @@ final class ParaMaxSlider extends AbstractSliderButton {
             case INT -> Component.literal(String.valueOf((int) v));
             case PERCENT -> Component.translatable("paramax.unit.percent", (int) Math.round(v * 100.0));
             case BLOCKS -> Component.translatable("paramax.unit.blocks", (int) v);
-            case MILLISECONDS -> Component.translatable("paramax.unit.milliseconds", (int) v);
             case FPS -> Component.translatable("paramax.unit.fps", (int) v);
         };
         this.setMessage(Component.translatable("paramax.slider.entry", Component.translatable(this.labelKey), shown));

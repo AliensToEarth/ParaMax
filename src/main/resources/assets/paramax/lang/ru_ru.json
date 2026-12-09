@@ -38,6 +38,5 @@
   "paramax.slider.entry": "%1$s: %2$s",
   "paramax.unit.percent": "%s%%",
   "paramax.unit.blocks": "%s бл.",
-  "paramax.unit.milliseconds": "%s мс",
   "paramax.unit.fps": "%s FPS"
 }

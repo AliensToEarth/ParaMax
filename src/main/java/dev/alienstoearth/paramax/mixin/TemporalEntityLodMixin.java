@@ -2,6 +2,7 @@ package dev.alienstoearth.paramax.mixin;
 
 import dev.alienstoearth.paramax.ParaMaxState;
 import dev.alienstoearth.paramax.config.ParaMaxConfig;
+import dev.alienstoearth.paramax.parallel.FrameSweptCache;
 import dev.alienstoearth.paramax.parallel.TemporalLodCache;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -38,7 +39,7 @@ public abstract class TemporalEntityLodMixin {
 
         long frame = ParaMaxState.frames;
         EntityRenderer<?, ?> self = (EntityRenderer<?, ?>) (Object) this;
-        TemporalLodCache.Entry entry = TemporalLodCache.get(entity, frame);
+        FrameSweptCache.Entry<EntityRenderState> entry = TemporalLodCache.get(entity, frame);
 
         double distanceSq = this.entityRenderDispatcher.distanceToSqr(entity);
         double near = cfg.lodNearDistance;
@@ -55,18 +56,18 @@ public abstract class TemporalEntityLodMixin {
         }
 
         if (frame - entry.lastUpdateFrame >= interval) {
-            paramax$fullUpdate(self, entity, entry.state, tickProgress);
+            paramax$fullUpdate(self, entity, entry.value, tickProgress);
             entry.lastUpdateFrame = frame;
         } else {
 
-            EntityRenderState state = entry.state;
+            EntityRenderState state = entry.value;
             state.x = Mth.lerp(tickProgress, entity.xOld, entity.getX());
             state.y = Mth.lerp(tickProgress, entity.yOld, entity.getY());
             state.z = Mth.lerp(tickProgress, entity.zOld, entity.getZ());
             state.distanceToCameraSq = distanceSq;
             state.ageInTicks = entity.tickCount + tickProgress;
         }
-        cir.setReturnValue(entry.state);
+        cir.setReturnValue(entry.value);
     }
 
     @Unique

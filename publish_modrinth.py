@@ -25,7 +25,7 @@ def main():
         for branch in branches:
             print(f"publishing {args.version} from {branch}")
             subprocess.run(["git", "checkout", branch], check=True)
-            subprocess.run(["./gradlew", "build", "modrinth", *properties],
+            subprocess.run(["gradle", "build", "modrinth", *properties],
                            check=True, env=environment)
     finally:
         subprocess.run(["git", "checkout", start_branch], check=True)

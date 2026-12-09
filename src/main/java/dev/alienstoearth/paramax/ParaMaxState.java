@@ -8,10 +8,6 @@ public final class ParaMaxState {
 
     public static long frames;
 
-    public static volatile int capacityFps;
-
-    public static volatile long pacingTargetNanos;
-
     private ParaMaxState() {
     }
 }

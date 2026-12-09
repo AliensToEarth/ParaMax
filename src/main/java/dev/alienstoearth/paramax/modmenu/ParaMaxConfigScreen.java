@@ -148,8 +148,8 @@ public final class ParaMaxConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
-        super.extractRenderState(context, mouseX, mouseY, deltaTicks);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        super.extractRenderState(context);
         Component pageName = Component.translatable(
                 this.page == PAGE_TOGGLES ? "paramax.page.toggles" : "paramax.page.numbers");
         context.centeredText(this.font,

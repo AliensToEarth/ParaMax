@@ -44,7 +44,7 @@ public abstract class TemporalEntityLodMixin {
         double distanceSq = this.entityRenderDispatcher.distanceToSqr(entity);
         double near = cfg.lodNearDistance;
 
-        int interval = Mth.clamp((int) (Math.sqrt(distanceSq) / near) + 1, 1, cfg.lodMaxInterval);
+        int interval = Math.clamp((long) (Math.sqrt(distanceSq) / near) + 1, 1, cfg.lodMaxInterval);
 
         if (entry == null) {
 
